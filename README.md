@@ -4,7 +4,7 @@
 
 # ScanStitch
 
-****
+**A lightweight, client-side mobile document scanner and duplex PDF stitcher.**
 
 <p>
   <img src="https://img.shields.io/badge/React-18-18181B?style=flat-square&labelColor=F4F4F5" alt="React 18" />
