@@ -16,11 +16,33 @@
 
 <p>
   <a href="#features">Features</a> &nbsp;·&nbsp;
+  <a href="#interface">Interface</a> &nbsp;·&nbsp;
   <a href="#scanning-modes">Scanning Modes</a> &nbsp;·&nbsp;
   <a href="#privacy--metadata">Privacy &amp; Metadata</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
   <a href="#local-development">Development</a>
 </p>
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="assets/scanner-preview.png">
+        <img src="assets/scanner-preview.png" alt="ScanStitch Mobile Scanning Viewfinder" width="320" />
+      </a>
+      <br />
+      <strong>Scanning Viewfinder</strong><br />
+      <sub>Line-based duplex HUD, 1px optical reticle &amp; multi-lens selector</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="assets/export-preview.png">
+        <img src="assets/export-preview.png" alt="ScanStitch Mobile Review and Export View" width="320" />
+      </a>
+      <br />
+      <strong>Review &amp; Export</strong><br />
+      <sub>Interleaved page grid, lossless PNG toggle &amp; A4 PDF export</sub>
+    </td>
+  </tr>
+</table>
 
 </div>
 
@@ -88,19 +110,24 @@ npm run preview
 <details>
 <summary><strong>Tech Stack &amp; Project Structure</strong></summary>
 
-- **Framework &amp; UI:** React 18, TypeScript 5, Vite 6, Tailwind CSS v4, `lucide-react`
+- **Framework &amp; UI:** React 18, TypeScript 5, Vite 6, Tailwind CSS v4
 - **PDF Generation:** `jspdf` (A4 portrait output with aspect-ratio-preserving centring)
 - **Dev HTTPS:** `@vitejs/plugin-basic-ssl` for local mobile camera testing
 
 ```text
 .
+├── assets/                 # Mobile UI preview screenshots
 ├── index.html              # App shell and mobile viewport configuration
 ├── vite.config.ts          # Vite, Tailwind CSS v4, and local HTTPS setup
 ├── src/
 │   ├── main.tsx            # React entry point
-│   ├── index.css           # Tailwind CSS import and viewport scroll lock
+│   ├── index.css           # Tailwind CSS import and modal backdrop rules
 │   ├── types.ts            # Shared scan mode, pass, and page types
-│   ├── App.tsx             # Camera viewfinder, lens switcher, review grid & export UI
+│   ├── App.tsx             # Camera lifecycle, page state & PDF export orchestration
+│   ├── components/
+│   │   ├── CameraView.tsx      # Line-based viewfinder, options drawer & lens selector
+│   │   ├── ReviewView.tsx      # Page grid, native lightbox & export dock
+│   │   └── ConfirmDialog.tsx   # Accessible native confirmation modal
 │   └── utils/
 │       └── scanner.ts      # Canvas capture, B&W filter, interleaving & PDF export
 └── package.json

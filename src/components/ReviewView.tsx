@@ -110,8 +110,8 @@ export function ReviewView({
 
       {/* Duplex Control Rule */}
       {mode === 'alternate' && (
-        <div className="flex shrink-0 flex-wrap items-stretch justify-between border-b border-white/12 bg-[#06060a] font-mono text-[10px] tracking-[0.14em] uppercase tabular-nums">
-          <div className="flex items-center gap-2 px-4 py-2.5 text-zinc-400">
+        <div className="flex shrink-0 flex-wrap items-stretch justify-between border-b border-white/12 bg-[#06060a] font-mono text-[10px] tracking-[0.12em] uppercase tabular-nums">
+          <div className="flex items-center gap-2 px-3 py-2.5 text-zinc-400 sm:px-4">
             <span>
               ODD {String(oddCount).padStart(2, '0')} / EVEN{' '}
               {String(evenCount).padStart(2, '0')}
@@ -121,12 +121,12 @@ export function ReviewView({
             )}
           </div>
 
-          <div className="ml-auto flex items-stretch divide-x divide-white/12 border-t border-white/12 sm:border-t-0 sm:border-l">
+          <div className="ml-auto flex items-stretch divide-x divide-white/12 border-l border-white/12">
             {hasManualOrder && (
               <button
                 type="button"
                 onClick={onResetAutoStitch}
-                className="px-3 py-2.5 text-zinc-400 transition hover:bg-white/[0.04] hover:text-white"
+                className="px-2.5 py-2.5 text-zinc-400 transition hover:bg-white/[0.04] hover:text-white sm:px-3"
               >
                 RESET
               </button>
@@ -135,7 +135,7 @@ export function ReviewView({
               type="button"
               onClick={onToggleReverseEven}
               aria-pressed={reverseEven}
-              className={`px-3 py-2.5 transition hover:bg-white/[0.04] ${
+              className={`px-2.5 py-2.5 transition hover:bg-white/[0.04] sm:px-3 ${
                 reverseEven ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -144,7 +144,7 @@ export function ReviewView({
             <button
               type="button"
               onClick={onScanEvenPass}
-              className="px-3.5 py-2.5 text-white transition hover:bg-white/[0.04]"
+              className="px-3 py-2.5 text-white transition hover:bg-white/[0.04] sm:px-3.5"
             >
               SCAN EVEN →
             </button>
@@ -184,8 +184,8 @@ export function ReviewView({
                   className="flex flex-col border border-white/12 bg-[#06060a]"
                 >
                   {/* Top Metadata & Reorder Bar */}
-                  <div className="flex items-stretch border-b border-white/10 font-mono text-[10px] tracking-[0.12em] uppercase tabular-nums">
-                    <div className="flex min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5">
+                  <div className="flex items-stretch border-b border-white/10 font-mono text-[10px] tracking-[0.06em] uppercase tabular-nums">
+                    <div className="flex min-w-0 flex-1 items-center gap-1.5 px-2 py-1.5">
                       <span className="text-white">
                         {String(index + 1).padStart(2, '0')}
                       </span>
@@ -198,7 +198,7 @@ export function ReviewView({
                         disabled={index === 0}
                         title="Move earlier"
                         aria-label={`Move page ${index + 1} earlier`}
-                        className="w-7 text-zinc-400 transition hover:bg-white/[0.04] hover:text-white disabled:opacity-20"
+                        className="w-6 text-zinc-400 transition hover:bg-white/[0.04] hover:text-white disabled:opacity-20"
                       >
                         ↑
                       </button>
@@ -208,7 +208,7 @@ export function ReviewView({
                         disabled={index === stitchedPages.length - 1}
                         title="Move later"
                         aria-label={`Move page ${index + 1} later`}
-                        className="w-7 text-zinc-400 transition hover:bg-white/[0.04] hover:text-white disabled:opacity-20"
+                        className="w-6 text-zinc-400 transition hover:bg-white/[0.04] hover:text-white disabled:opacity-20"
                       >
                         ↓
                       </button>
